@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anđela Com Profesional — Prijava kvarova</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#1B2430; --ink-soft:#3A4657; --paper:#EEF0EF; --card:#FFFFFF; --line:#D8DCDA;
+  --amber:#F2A93B; --teal:#3E7C82; --red:#C1443D; --green:#3E8563;
+  --font-display:'Space Grotesk', sans-serif; --font-body:'Inter', sans-serif; --font-mono:'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);}
+.app{max-width:980px;margin:0 auto;padding:28px 20px 60px;}
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:14px;}
+.hdr h1{font-family:var(--font-display);font-size:24px;font-weight:700;margin:0;letter-spacing:-0.01em;}
+.hdr .brand{font-family:var(--font-mono);font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;}
+.hdr .sub{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+.roles{display:flex;background:var(--ink);border-radius:10px;padding:4px;gap:4px;}
+.roles button{border:none;background:transparent;color:#C7CDD3;font-family:var(--font-display);font-weight:600;font-size:13px;padding:9px 14px;border-radius:7px;cursor:pointer;transition:all .15s ease;}
+.roles button.active{background:var(--amber);color:var(--ink);}
+.roles button:not(.active):hover{color:#fff;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;}
+.card h2{font-family:var(--font-display);font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+.card h2 .eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--teal);background:#EAF2F2;padding:3px 7px;border-radius:5px;letter-spacing:.04em;}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;margin-top:12px;}
+label:first-child{margin-top:0;}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:7px;font-family:var(--font-body);font-size:14px;color:var(--ink);background:#FBFBFA;}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;background:#fff;}
+textarea{resize:vertical;min-height:70px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:600px){.row2{grid-template-columns:1fr;}}
+.btn{font-family:var(--font-display);font-weight:600;font-size:13.5px;border:none;border-radius:7px;padding:10px 16px;cursor:pointer;transition:transform .1s ease, opacity .15s ease;}
+.btn:active{transform:scale(0.98);}
+.btn-primary{background:var(--ink);color:#fff;}
+.btn-primary:hover{background:var(--ink-soft);}
+.btn-amber{background:var(--amber);color:var(--ink);}
+.btn-amber:hover{opacity:.88;}
+.btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--ink-soft);color:var(--ink);}
+.btn[disabled]{opacity:.5;cursor:not-allowed;}
+.confirm{background:#EAF6EF;border:1px solid #BFE3CC;color:#1E5E3C;border-radius:9px;padding:12px 14px;font-size:13.5px;margin-top:14px;}
+.confirm b{font-family:var(--font-mono);}
+.confirmOverlay{position:fixed;inset:0;background:rgba(27,36,48,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000;}
+.confirmModal{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:26px 24px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25);text-align:center;}
+.confirmModal .icon{width:48px;height:48px;border-radius:50%;background:#EAF6EF;color:#1E5E3C;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:24px;}
+.confirmModal h3{font-family:var(--font-display);font-size:18px;margin:0 0 8px;}
+.confirmModal p{font-size:13.5px;color:var(--ink-soft);margin:0 0 16px;}
+.confirmModal .idBox{font-family:var(--font-mono);font-size:20px;font-weight:600;background:#F5F6F5;border:1px dashed var(--line);border-radius:9px;padding:12px;margin-bottom:16px;letter-spacing:.02em;word-break:break-all;}
+.confirmModal .actions{display:flex;gap:10px;}
+.confirmModal .actions .btn{flex:1;}
+.confirmModal .copied{color:var(--green);font-size:12px;margin-top:8px;display:none;}
+.err{background:#FBE9E7;border:1px solid #F0C4BE;color:#8A2E24;border-radius:9px;padding:12px 14px;font-size:13.5px;margin-top:14px;}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;}
+.pill-nova{background:#FDECC8;color:#8A5A00;}
+.pill-proslednja{background:#E1EEF0;color:var(--teal);}
+.pill-radu{background:#FDE3D2;color:#B5501E;}
+.pill-reseno{background:#DDF0E3;color:var(--green);}
+.urgency-visoko{color:var(--red);}
+.urgency-srednje{color:#B5801E;}
+.urgency-nisko{color:var(--ink-soft);}
+.track{display:flex;align-items:center;margin:14px 0 4px;}
+.track .step{flex:1;text-align:center;position:relative;}
+.track .dot{width:11px;height:11px;border-radius:50%;background:var(--line);margin:0 auto 5px;position:relative;z-index:2;border:2px solid var(--card);}
+.track .step.done .dot{background:var(--teal);}
+.track .step.current .dot{background:var(--amber);box-shadow:0 0 0 3px #FBE7C4;}
+.track .lbl{font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);text-transform:uppercase;}
+.track .step.done .lbl,.track .step.current .lbl{color:var(--ink);font-weight:600;}
+.track .line{position:absolute;top:5px;left:-50%;width:100%;height:2px;background:var(--line);z-index:1;}
+.track .step.done .line{background:var(--teal);}
+.track .step:first-child .line{display:none;}
+.ticket{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#FDFDFC;}
+.ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+.ticket-id{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);}
+.ticket-title{font-family:var(--font-display);font-weight:700;font-size:15px;margin:2px 0 3px;}
+.ticket-meta{font-size:12.5px;color:var(--ink-soft);}
+.ticket-desc{font-size:13.5px;margin-top:8px;line-height:1.45;}
+.ticket-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;}
+.history{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.history .h-item{font-size:12px;color:var(--ink-soft);margin-bottom:4px;font-family:var(--font-mono);}
+.empty{text-align:center;color:var(--ink-soft);font-size:13.5px;padding:30px 10px;}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.filters select{width:auto;}
+.small-note{font-size:11.5px;color:var(--ink-soft);margin-top:6px;}
+.dup-warning{background:#FDF3E3;border:1px solid #F0D9A8;border-radius:9px;padding:12px 14px;margin-top:10px;}
+.dup-warning .dup-title{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#8A5A00;font-weight:600;margin-bottom:8px;}
+.dup-item{font-size:12.5px;padding:6px 0;border-bottom:1px dashed #E8D6AE;}
+.dup-item:last-child{border-bottom:none;}
+.setup{max-width:640px;margin:60px auto;padding:0 20px;}
+.setup h1{font-family:var(--font-display);font-size:22px;}
+.setup ol{line-height:1.9;font-size:14.5px;}
+.setup pre{background:var(--ink);color:#E8ECEA;padding:14px;border-radius:8px;font-family:var(--font-mono);font-size:12px;overflow-x:auto;}
+.setup code{font-family:var(--font-mono);background:#E7EAE9;padding:1px 5px;border-radius:4px;}
+</style>
+</head>
+<body>
+<div class="app" id="app">Učitavanje…</div>
+
+<script>
+/* ====================================================================
+   PODEŠAVANJE — popunite ova dva polja pre postavljanja stranice.
+   Uputstvo kako da ih dobijete nalazi se ispod, u poruci uz ovaj fajl.
+   ==================================================================== */
+const SUPABASE_URL = "https://bhbacxurismpabiqbfgf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_HyOW9kSHNrcNj5PZYdK5cA_1TNQ_1V_";
+/* ==================================================================== */
+
+const COMPANY_NAME = "Anđela Com Profesional d.o.o.";
+const OBJECTS = [
+  "Sutjeska 10-10a","Bose Milićević 1","Bože Jankovića 66","Bože Jankovića 80",
+  "Braće Radovanovića 14","Bruska 20","Bulevar Zorana Djindjića 71","Dobanovačka 54D",
+  "Grge Andrijanovića 6 ulica 4a","Grge Andrijanovića 6 ulica 4","Hajduk-Stankova 19",
+  "Ilije Garašanina 16","Jovanke Radaković 23g","Jove Ilića 49","Koste Jovanovića 55",
+  "Ljubomira Ivanovića 3","Majora Branka Vukosavljevića 37","Marka Oreskovica 34",
+  "Marka Oreskovica 27","Milana Toplice 31D","Mileve Marić Ajnštajn 74","Mišarska 8,8a,8b",
+  "Pjarona de Mondezira 24","Poslovna zgrada-Novi Beograd 231","Prvog maja 14","Prvog maja 14a",
+  "Ratnih vojnih invalida 31","Sanje Živanovića 34","Sanje Živanovića 34b","Sanje Živanovića 34a",
+  "Sare Bernar 7","Save Maleševića 47","Save Mrkalja 15","Sloga 19","Stjepana Supanca 18v",
+  "Strumička 2a","Svetog Save 43","Takovska 33","Todora Dukina 80","Učiteljska 4-2",
+  "Učiteljska 4-1","Vase Pelagića 7","Veletinska 13","Živka Petrovića 8a",
+  "Albanske spomenice 24","Borisavljeviceva 9","Branka Radičevića 28a","Bruska 22",
+  "Cara Justinijana prvog 13","Cetinjska 28a","Danka Popovića 11","Dositejeva 8",
+  "Grge Andrijanovica 31a","Grge Andrijanovića 6 ulica 6g","Grge Andrijanovića 6 ulica 12",
+  "Grge Andrijanovića 6 ulica 14","Janisa Janulisa 10","Janisa Janulisa 8","Jastrebačka 14",
+  "Jove Ilića 36","Kalenićeva 6","Knez - Miletina 43","Kneza Stracimira 37",
+  "Kopernikova 9 prvi ulaz","Kraljice Natalije 1,3","Ljubice Janković 34",
+  "Ljubomira Ivanovića 1b","Makedonska 32","Marijane Gregoran 44a","Mike Alasa 44",
+  "Milana Vukosa 12","Nova 110 38","Pašmanska 7","Prelivačka 70a","Salvadora Aljendea 3",
+  "Studenička 2b","Takovska 13","Tašmajdanska 12a","Tašmajdanska 12","Valjevskog odreda 57",
+  "Valjevskog odreda 57a","Višegradska 6","Vojvode Savatija 27","Zetska 16",
+  "Zrenjaninski put 38","Zrenjaninski put 52","Zrenjaninski put 58","Živka Petrovića 68"
+];
+
+const CATEGORIES = ["Elektrika","Vodovod","Klimatizacija","Lift/eskalator","Protivpožarni sistem","Građevina","Ostalo"];
+const COMPANIES = ["Anđela Com Profesional d.o.o.","BG ALP","SBR Srećko","Posejdon Cleaning DOO","Grun Solutions","Elektro I.R Goksi","Baks Elektro","Obezbeđenje - Rade"];
+const STATUSES = ["Nova","Prosleđena","U radu","Rešeno"];
+const STATUS_CLASS = {"Nova":"pill-nova","Prosleđena":"pill-proslednja","U radu":"pill-radu","Rešeno":"pill-reseno"};
+
+const INTERNI_TIM_LOZINKA = "*MojamacaLora1";
+
+let state = { role:'klijent', firma:COMPANIES[0], tickets:[], loaded:false, filterStatus:'sve', clientPhoneLookup:'', error:null, dispecerUnlocked:false, firmaUnlocked:false, uoAddress:'', uoUnlockedAddress:'', lastConfirmation:null };
+
+function isConfigured(){
+  return SUPABASE_URL && !SUPABASE_URL.includes("UNESITE") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("UNESITE");
+}
+
+function headers(extra){
+  return Object.assign({ apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }, extra || {});
+}
+
+function pinFor(address){
+  let hash = 0;
+  for(let i=0;i<address.length;i++){
+    hash = (hash * 31 + address.charCodeAt(i)) >>> 0;
+  }
+  return String(100000 + (hash % 900000));
+}
+
+function uid(){ return 'KV-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.floor(Math.random()*90+10); }
+function fmtTime(ts){ const d = new Date(ts); return d.toLocaleDateString('sr-RS') + ' ' + d.toLocaleTimeString('sr-RS',{hour:'2-digit',minute:'2-digit'}); }
+
+async function uploadPhoto(file){
+  const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g,'_');
+  const path = `ticket-photos/${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safeName}`;
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/fault-photos/${path}`, {
+    method:'POST',
+    headers: headers({'Content-Type': file.type || 'application/octet-stream'}),
+    body: file
+  });
+  if(!res.ok){ throw new Error('Otpremanje fotografije nije uspelo'); }
+  return `${SUPABASE_URL}/storage/v1/object/public/fault-photos/${path}`;
+}
+
+async function apiList(){
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/tickets?select=*&order=created_at.desc`, { headers: headers() });
+  if(!res.ok) throw new Error('Greška pri učitavanju prijava');
+  return await res.json();
+}
+async function apiInsert(t){
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/tickets`, {
+    method:'POST',
+    headers: headers({'Content-Type':'application/json', Prefer:'return=representation'}),
+    body: JSON.stringify([t])
+  });
+  if(!res.ok) throw new Error('Greška pri slanju prijave');
+  return await res.json();
+}
+async function apiUpdate(id, patch){
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/tickets?id=eq.${id}`, {
+    method:'PATCH',
+    headers: headers({'Content-Type':'application/json', Prefer:'return=representation'}),
+    body: JSON.stringify(patch)
+  });
+  if(!res.ok) throw new Error('Greška pri izmeni prijave');
+  return await res.json();
+}
+
+async function loadTickets(silent){
+  try{
+    state.tickets = await apiList();
+    state.error = null;
+  }catch(e){
+    state.error = e.message;
+  }
+  state.loaded = true;
+  render();
+}
+
+let pollTimer = null;
+function startPolling(){
+  if(pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(()=>{
+    if(state.role !== 'klijent'){ loadTickets(true); }
+  }, 8000);
+}
+
+function addHistoryEntry(action, by, note){
+  return { time: Date.now(), action, by, note: note || '' };
+}
+
+function confirmationHTML(t){
+  return `<div class="confirm">Prijava je poslata. Vaš broj prijave je <b>${t.id}</b> — sačuvajte ga radi praćenja.</div>`;
+}
+
+function confirmModalHTML(t){
+  return `
+  <div class="confirmOverlay" id="confirmOverlay">
+    <div class="confirmModal">
+      <div class="icon">✓</div>
+      <h3>Prijava je poslata</h3>
+      <p>Ovo je vaš broj prijave. Sačuvajte ga ili ga fotografišite — služi za proveru statusa kvara.</p>
+      <div class="idBox" id="confirmIdBox">${t.id}</div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="copyIdBtn" type="button">Kopiraj broj</button>
+        <button class="btn btn-amber" id="closeConfirmBtn" type="button">U redu, sačuvao/la sam</button>
+      </div>
+      <div class="copied" id="copiedNote">Broj je kopiran.</div>
+    </div>
+  </div>`;
+}
+
+function showConfirmation(t){
+  state.lastConfirmation = t;
+  document.getElementById('confirmBox').innerHTML = confirmationHTML(t);
+  const holder = document.createElement('div');
+  holder.innerHTML = confirmModalHTML(t);
+  document.body.appendChild(holder.firstElementChild);
+  const overlay = document.getElementById('confirmOverlay');
+  const closeModal = ()=>{ overlay.remove(); document.getElementById('confirmBox')?.scrollIntoView({behavior:'smooth', block:'center'}); };
+  document.getElementById('closeConfirmBtn').onclick = closeModal;
+  document.getElementById('copyIdBtn').onclick = async ()=>{
+    try{
+      await navigator.clipboard.writeText(t.id);
+      const note = document.getElementById('copiedNote');
+      note.style.display = 'block';
+    }catch(e){ /* clipboard unavailable, ignorišemo */ }
+  };
+}
+
+function render(){
+  const app = document.getElementById('app');
+
+  if(!isConfigured()){
+    app.innerHTML = `
+      <div class="setup">
+        <h1>Potrebno je podešavanje baze</h1>
+        <p>Ova stranica čuva prijave u besplatnoj Supabase bazi. Pre nego što pošaljete link klijentima, treba popuniti <code>SUPABASE_URL</code> i <code>SUPABASE_ANON_KEY</code> na vrhu ovog fajla. Kompletno uputstvo je u poruci uz ovaj fajl.</p>
+      </div>`;
+    return;
+  }
+
+  if(!state.loaded){ app.innerHTML = '<div class="empty">Učitavanje prijava…</div>'; return; }
+
+  app.innerHTML = `
+    <div class="hdr">
+      <div>
+        <div class="brand">${COMPANY_NAME}</div>
+        <h1>Evidencija kvarova</h1>
+        <div class="sub">Objekat → Dispečer → Servisna firma</div>
+      </div>
+      <div class="roles">
+        <button data-role="klijent" class="${state.role==='klijent'?'active':''}">Klijent</button>
+        <button data-role="uo" class="${state.role==='uo'?'active':''}">Provera statusa predmeta</button>
+        <button data-role="dispecer" class="${state.role==='dispecer'?'active':''}">Interni tim</button>
+        <button data-role="firma" class="${state.role==='firma'?'active':''}">Servisna firma</button>
+      </div>
+    </div>
+    ${state.error ? `<div class="err">Greška u komunikaciji sa bazom: ${state.error}</div>` : ''}
+    <div id="content"></div>
+  `;
+  document.querySelectorAll('.roles button').forEach(b=>{ b.onclick = ()=>{ state.role = b.dataset.role; render(); }; });
+
+  const content = document.getElementById('content');
+  if(state.role==='klijent') content.innerHTML = renderKlijent();
+  else if(state.role==='uo') content.innerHTML = renderUO();
+  else if(state.role==='dispecer') content.innerHTML = state.dispecerUnlocked ? renderDispecer() : renderDispecerLogin();
+  else content.innerHTML = state.firmaUnlocked ? renderFirma() : renderFirmaLogin();
+
+  wireEvents();
+}
+
+function renderKlijent(){
+  return `
+    <div class="card">
+      <h2><span class="eyebrow">NOVA PRIJAVA</span> Prijavi kvar</h2>
+      <form id="reportForm">
+        <div class="row2">
+          <div><label>Adresa objekta</label>
+            <select name="mall" id="mallInput" required>
+              <option value="" disabled selected>Izaberite adresu…</option>
+              ${OBJECTS.map(o=>`<option value="${o}">${o}</option>`).join('')}
+            </select>
+          </div>
+          <div><label>Sprat / lokacija u objektu</label><input name="location" required placeholder="npr. 3. sprat, stan 14 ili Prizemlje, lokal 12"></div>
+        </div>
+        <div class="row2">
+          <div><label>Kontakt osoba</label><input name="contact" required placeholder="Ime i prezime"></div>
+          <div><label>Telefon</label><input name="phone" required placeholder="06x/xxx-xxxx"></div>
+        </div>
+        <label>Email (opciono — dobićete obaveštenja o statusu prijave)</label>
+        <input name="email" type="email" placeholder="vas@email.com">
+        <div class="row2" style="margin-top:12px;">
+          <div><label>Kategorija kvara</label><select name="category">${CATEGORIES.map(c=>`<option>${c}</option>`).join('')}</select></div>
+          <div><label>Hitnost</label>
+            <select name="urgency">
+              <option value="Nisko">Nisko — može sačekati</option>
+              <option value="Srednje" selected>Srednje</option>
+              <option value="Visoko">Visoko — hitno</option>
+            </select>
+          </div>
+        </div>
+        <label>Opis kvara</label>
+        <textarea name="description" required placeholder="Opišite šta se dešava…"></textarea>
+        <label>Fotografija kvara (opciono)</label>
+        <input name="photo" type="file" accept="image/*" capture="environment">
+        <div id="duplicateCheck"></div>
+        <div style="margin-top:16px;"><button type="submit" class="btn btn-amber">Pošalji prijavu</button></div>
+      </form>
+      <div id="confirmBox">${state.lastConfirmation ? confirmationHTML(state.lastConfirmation) : ''}</div>
+    </div>
+    <div class="card">
+      <h2><span class="eyebrow">PRETRAGA</span> Moje prijave</h2>
+      <label>Unesite telefon naveden pri prijavi</label>
+      <input id="phoneLookup" placeholder="06x/xxx-xxxx" value="${state.clientPhoneLookup}">
+      <div style="margin-top:20px;" id="clientTickets"></div>
+    </div>
+  `;
+}
+
+function renderUO(){
+  const selected = state.uoAddress || '';
+  const unlocked = selected && state.uoUnlockedAddress === selected;
+  const mine = unlocked ? state.tickets.filter(t=>t.mall===selected) : [];
+  return `
+    <div class="card">
+      <h2><span class="eyebrow">PROVERA STATUSA PREDMETA</span> Pregled po zgradi</h2>
+      <label>Adresa vaše zgrade</label>
+      <select id="uoSelect">
+        <option value="" ${!selected?'selected':''} disabled>Izaberite adresu…</option>
+        ${OBJECTS.map(o=>`<option value="${o}" ${o===selected?'selected':''}>${o}</option>`).join('')}
+      </select>
+    </div>
+    ${selected && !unlocked ? `
+    <div class="card">
+      <h2><span class="eyebrow">ZAŠTIĆENO</span> Unesite PIN za ovu adresu</h2>
+      <form id="uoPinForm">
+        <label>PIN kod</label>
+        <input type="password" name="pin" required placeholder="6 cifara" inputmode="numeric" maxlength="6" autofocus>
+        <div id="uoPinError"></div>
+        <div style="margin-top:16px;"><button type="submit" class="btn btn-amber">Uđi</button></div>
+      </form>
+    </div>` : ''}
+    ${unlocked ? `
+    <div class="card">
+      <h2><span class="eyebrow">PRIJAVE</span> ${mine.length} za ${selected}</h2>
+      <div class="filters"><button class="btn btn-ghost" id="refreshBtn">Osveži</button></div>
+      ${mine.length ? mine.slice().sort((a,b)=>b.created_at-a.created_at).map(t=>ticketCardUO(t)).join('') : '<div class="empty">Nema prijava za ovu adresu.</div>'}
+    </div>` : ''}
+  `;
+}
+
+function ticketCardUO(t){
+  const hist = t.history || [];
+  return `
+  <div class="ticket">
+    <div class="ticket-top">
+      <div>
+        <div class="ticket-id">${t.id} · ${fmtTime(t.created_at)}</div>
+        <div class="ticket-title">${t.location} — ${t.category}</div>
+        <div class="ticket-meta">Prijavio: ${t.contact}, ${t.phone} · <span class="urgency-${t.urgency.toLowerCase()}">Hitnost: ${t.urgency}</span></div>
+      </div>
+      <span class="pill ${STATUS_CLASS[t.status]}">${t.status}</span>
+    </div>
+    <div class="ticket-desc">${t.description}</div>
+    ${t.photo_url ? `<div style="margin-top:8px;"><img src="${t.photo_url}" style="max-width:220px;border-radius:8px;border:1px solid var(--line);" alt="Fotografija kvara"></div>` : ''}
+    ${stepperHTML(t.status)}
+    ${t.company ? `<div class="small-note" style="margin-top:10px;">Servisna firma: <b>${t.company}</b></div>` : ''}
+    ${hist.length ? `<div class="history">${hist.slice().reverse().map(h=>`<div class="h-item">${fmtTime(h.time)} — ${h.action}${h.note?': '+h.note:''}</div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+function renderDispecerLogin(){
+  return `
+    <div class="card">
+      <h2><span class="eyebrow">ZAŠTIĆENO</span> Pristup internom timu</h2>
+      <form id="dispecerLoginForm">
+        <label>Lozinka</label>
+        <input type="password" name="lozinka" required placeholder="Unesite lozinku" autofocus>
+        <div id="loginError"></div>
+        <div style="margin-top:16px;"><button type="submit" class="btn btn-amber">Uđi</button></div>
+      </form>
+    </div>
+  `;
+}
+
+function renderDispecer(){
+  const filtered = state.filterStatus==='sve' ? state.tickets : state.tickets.filter(t=>t.status===state.filterStatus);
+  return `
+    <div class="card">
+      <h2><span class="eyebrow">DISPEČERSKI CENTAR</span> Sve prijave (${state.tickets.length})</h2>
+      <div class="filters">
+        <select id="statusFilter">
+          <option value="sve" ${state.filterStatus==='sve'?'selected':''}>Svi statusi</option>
+          ${STATUSES.map(s=>`<option value="${s}" ${state.filterStatus===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+        <button class="btn btn-ghost" id="refreshBtn">Osveži</button>
+      </div>
+      <div id="ticketList">
+        ${filtered.length ? filtered.map(t=>ticketCardDispatch(t)).join('') : '<div class="empty">Nema prijava za prikaz.</div>'}
+      </div>
+    </div>
+  `;
+}
+
+function renderFirmaLogin(){
+  return `
+    <div class="card">
+      <h2><span class="eyebrow">ZAŠTIĆENO</span> Pristup servisnoj firmi</h2>
+      <form id="firmaLoginForm">
+        <label>Lozinka</label>
+        <input type="password" name="lozinka" required placeholder="Unesite lozinku" autofocus>
+        <div id="firmaLoginError"></div>
+        <div style="margin-top:16px;"><button type="submit" class="btn btn-amber">Uđi</button></div>
+      </form>
+    </div>
+  `;
+}
+
+function renderFirma(){
+  const mine = state.tickets.filter(t=>t.company===state.firma);
+  return `
+    <div class="card">
+      <h2><span class="eyebrow">SERVISNA FIRMA</span> Prijava naloga</h2>
+      <label>Vaša firma</label>
+      <select id="firmaSelect">${COMPANIES.map(c=>`<option ${c===state.firma?'selected':''}>${c}</option>`).join('')}</select>
+      <div class="small-note">Vidljivi su samo nalozi dodeljeni vašoj firmi.</div>
+    </div>
+    <div class="card">
+      <h2><span class="eyebrow">MOJI NALOZI</span> ${mine.length} dodeljeno</h2>
+      <div class="filters"><button class="btn btn-ghost" id="refreshBtn">Osveži</button></div>
+      ${mine.length ? mine.map(t=>ticketCardFirma(t)).join('') : '<div class="empty">Trenutno nemate dodeljenih naloga.</div>'}
+    </div>
+  `;
+}
+
+function stepperHTML(status){
+  const idx = STATUSES.indexOf(status);
+  return `<div class="track">${STATUSES.map((s,i)=>{
+    let cls = i < idx ? 'done' : (i===idx ? 'current' : '');
+    return `<div class="step ${cls}"><div class="line"></div><div class="dot"></div><div class="lbl">${s}</div></div>`;
+  }).join('')}</div>`;
+}
+
+function ticketCardDispatch(t){
+  const hist = t.history || [];
+  return `
+  <div class="ticket" data-id="${t.id}">
+    <div class="ticket-top">
+      <div>
+        <div class="ticket-id">${t.id} · ${fmtTime(t.created_at)}</div>
+        <div class="ticket-title">${t.mall} — ${t.category}</div>
+        <div class="ticket-meta">${t.location} · ${t.contact}, ${t.phone} · <span class="urgency-${t.urgency.toLowerCase()}">Hitnost: ${t.urgency}</span></div>
+      </div>
+      <span class="pill ${STATUS_CLASS[t.status]}">${t.status}</span>
+    </div>
+    <div class="ticket-desc">${t.description}</div>
+    ${t.photo_url ? `<div style="margin-top:8px;"><img src="${t.photo_url}" style="max-width:220px;border-radius:8px;border:1px solid var(--line);" alt="Fotografija kvara"></div>` : ''}
+    ${stepperHTML(t.status)}
+    <div class="ticket-actions">
+      ${t.status==='Nova' ? `
+        <select class="assignCompany">${COMPANIES.map(c=>`<option>${c}</option>`).join('')}</select>
+        <button class="btn btn-primary btnAssign">Prosledi firmi</button>
+      ` : `<span class="small-note">Dodeljeno: <b>${t.company||'-'}</b></span>`}
+    </div>
+    ${hist.length ? `<div class="history">${hist.slice().reverse().map(h=>`<div class="h-item">${fmtTime(h.time)} — ${h.action}${h.note?': '+h.note:''}</div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+function ticketCardFirma(t){
+  const hist = t.history || [];
+  return `
+  <div class="ticket" data-id="${t.id}">
+    <div class="ticket-top">
+      <div>
+        <div class="ticket-id">${t.id} · ${fmtTime(t.created_at)}</div>
+        <div class="ticket-title">${t.mall} — ${t.category}</div>
+        <div class="ticket-meta">${t.location} · Kontakt: ${t.contact}, ${t.phone} · <span class="urgency-${t.urgency.toLowerCase()}">Hitnost: ${t.urgency}</span></div>
+      </div>
+      <span class="pill ${STATUS_CLASS[t.status]}">${t.status}</span>
+    </div>
+    <div class="ticket-desc">${t.description}</div>
+    ${t.photo_url ? `<div style="margin-top:8px;"><img src="${t.photo_url}" style="max-width:220px;border-radius:8px;border:1px solid var(--line);" alt="Fotografija kvara"></div>` : ''}
+    ${stepperHTML(t.status)}
+    <div class="ticket-actions">
+      ${t.status==='Prosleđena' ? `<button class="btn btn-primary btnStart">Preuzimam — U radu</button>` : ''}
+      ${t.status==='U radu' ? `<button class="btn btn-amber btnResolve">Označi kao rešeno</button>` : ''}
+      ${t.status==='Rešeno' ? `<span class="small-note">Nalog završen.</span>` : ''}
+    </div>
+    ${hist.length ? `<div class="history">${hist.slice().reverse().map(h=>`<div class="h-item">${fmtTime(h.time)} — ${h.action}${h.note?': '+h.note:''}</div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+function wireEvents(){
+  const form = document.getElementById('reportForm');
+  if(form){
+    form.onsubmit = async (e)=>{
+      e.preventDefault();
+      state.lastConfirmation = null;
+      document.getElementById('confirmBox').innerHTML = '';
+      const fd = new FormData(form);
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Slanje…';
+
+      let photo_url = null;
+      const photoFile = fd.get('photo');
+      if(photoFile && photoFile.size > 0){
+        try{
+          btn.textContent = 'Otpremanje fotografije…';
+          photo_url = await uploadPhoto(photoFile);
+        }catch(err){
+          document.getElementById('confirmBox').innerHTML = `<div class="err">Fotografija nije mogla da se otpremi (${err.message}), ali možete nastaviti bez nje ili pokušati ponovo.</div>`;
+        }
+      }
+
+      btn.textContent = 'Slanje…';
+      const t = {
+        id: uid(), mall: fd.get('mall').trim(), location: fd.get('location').trim(),
+        contact: fd.get('contact').trim(), phone: fd.get('phone').trim(),
+        email: (fd.get('email')||'').trim() || null,
+        category: fd.get('category'), urgency: fd.get('urgency'), description: fd.get('description').trim(),
+        photo_url: photo_url,
+        status: 'Nova', company: null, created_at: Date.now(),
+        history: [addHistoryEntry('Prijava kreirana', fd.get('contact').trim())]
+      };
+      try{
+        await apiInsert(t);
+        showConfirmation(t);
+        form.reset();
+        loadTickets(true);
+      }catch(err){
+        let wentThroughAnyway = false;
+        try{
+          const check = await fetch(`${SUPABASE_URL}/rest/v1/tickets?id=eq.${t.id}&select=id`, { headers: headers() });
+          if(check.ok){
+            const rows = await check.json();
+            if(rows.length){ wentThroughAnyway = true; }
+          }
+        }catch(e2){ /* ignorišemo, tretiramo kao pravu grešku */ }
+
+        if(wentThroughAnyway){
+          showConfirmation(t);
+          form.reset();
+          loadTickets(true);
+        } else {
+          document.getElementById('confirmBox').innerHTML = `<div class="err">Prijava nije uspela: ${err.message}. Pokušajte ponovo.</div>`;
+        }
+      }
+      btn.disabled = false; btn.textContent = 'Pošalji prijavu';
+    };
+  }
+
+  const dispecerLoginForm = document.getElementById('dispecerLoginForm');
+  if(dispecerLoginForm){
+    dispecerLoginForm.onsubmit = (e)=>{
+      e.preventDefault();
+      const uneto = new FormData(dispecerLoginForm).get('lozinka');
+      if(uneto === INTERNI_TIM_LOZINKA){
+        state.dispecerUnlocked = true;
+        render();
+      } else {
+        document.getElementById('loginError').innerHTML = `<div class="err">Pogrešna lozinka. Pokušajte ponovo.</div>`;
+      }
+    };
+  }
+
+  const firmaLoginForm = document.getElementById('firmaLoginForm');
+  if(firmaLoginForm){
+    firmaLoginForm.onsubmit = (e)=>{
+      e.preventDefault();
+      const uneto = new FormData(firmaLoginForm).get('lozinka');
+      if(uneto === INTERNI_TIM_LOZINKA){
+        state.firmaUnlocked = true;
+        render();
+      } else {
+        document.getElementById('firmaLoginError').innerHTML = `<div class="err">Pogrešna lozinka. Pokušajte ponovo.</div>`;
+      }
+    };
+  }
+
+  const mallInput = document.getElementById('mallInput');
+  if(mallInput){
+    mallInput.onchange = ()=>{
+      const q = mallInput.value.trim().toLowerCase();
+      const box = document.getElementById('duplicateCheck');
+      if(!q){ box.innerHTML = ''; return; }
+      const matches = state.tickets.filter(t =>
+        t.status !== 'Rešeno' && t.mall && t.mall.toLowerCase() === q
+      );
+      if(!matches.length){ box.innerHTML = ''; return; }
+      box.innerHTML = `
+        <div class="dup-warning">
+          <div class="dup-title">Već prijavljeno za ovaj objekat</div>
+          ${matches.slice(0,5).map(t=>`
+            <div class="dup-item">
+              <b>${t.category}</b> — ${t.description.slice(0,80)}${t.description.length>80?'…':''}
+              <span class="pill ${STATUS_CLASS[t.status]}" style="margin-left:6px;">${t.status}</span>
+            </div>
+          `).join('')}
+          <div class="small-note" style="margin-top:8px;">Ako je vaš kvar već na listi, ne morate ponovo da prijavljujete — samo pratite status preko broja telefona.</div>
+        </div>
+      `;
+    };
+  }
+
+  const phoneLookup = document.getElementById('phoneLookup');
+  if(phoneLookup){
+    const renderClientTickets = ()=>{
+      const q = phoneLookup.value.trim();
+      const box = document.getElementById('clientTickets');
+      if(!q){ box.innerHTML = '<div class="empty">Unesite telefon da vidite svoje prijave.</div>'; return; }
+      const mine = state.tickets.filter(t=>t.phone.replace(/\s/g,'')===q.replace(/\s/g,''));
+      box.innerHTML = mine.length ? mine.map(t=>`
+        <div class="ticket">
+          <div class="ticket-top">
+            <div>
+              <div class="ticket-id">${t.id} · ${fmtTime(t.created_at)}</div>
+              <div class="ticket-title">${t.mall} — ${t.category}</div>
+              <div class="ticket-meta">${t.location}</div>
+            </div>
+            <span class="pill ${STATUS_CLASS[t.status]}">${t.status}</span>
+          </div>
+          ${stepperHTML(t.status)}
+        </div>
+      `).join('') : '<div class="empty">Nema prijava za ovaj broj telefona.</div>';
+    };
+    phoneLookup.oninput = ()=>{ state.clientPhoneLookup = phoneLookup.value; renderClientTickets(); };
+    renderClientTickets();
+  }
+
+  const statusFilter = document.getElementById('statusFilter');
+  if(statusFilter){ statusFilter.onchange = ()=>{ state.filterStatus = statusFilter.value; render(); }; }
+
+  const refreshBtn = document.getElementById('refreshBtn');
+  if(refreshBtn){ refreshBtn.onclick = ()=>loadTickets(); }
+
+  document.querySelectorAll('.btnAssign').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const card = btn.closest('.ticket');
+      const id = card.dataset.id;
+      const company = card.querySelector('.assignCompany').value;
+      const t = state.tickets.find(x=>x.id===id);
+      const hist = (t.history||[]).concat([addHistoryEntry('Prosleđeno firmi', 'Interni tim', company)]);
+      btn.disabled = true; btn.textContent = 'Slanje…';
+      try{ await apiUpdate(id, { status:'Prosleđena', company, history: hist }); await loadTickets(true); }
+      catch(err){ alert('Greška: '+err.message); btn.disabled = false; btn.textContent = 'Prosledi firmi'; }
+    };
+  });
+
+  const uoSelect = document.getElementById('uoSelect');
+  if(uoSelect){
+    uoSelect.onchange = ()=>{
+      state.uoAddress = uoSelect.value;
+      state.uoUnlockedAddress = '';
+      render();
+    };
+  }
+
+  const uoPinForm = document.getElementById('uoPinForm');
+  if(uoPinForm){
+    uoPinForm.onsubmit = (e)=>{
+      e.preventDefault();
+      const uneto = new FormData(uoPinForm).get('pin');
+      if(uneto === pinFor(state.uoAddress)){
+        state.uoUnlockedAddress = state.uoAddress;
+        render();
+      } else {
+        document.getElementById('uoPinError').innerHTML = `<div class="err">Pogrešan PIN. Pokušajte ponovo.</div>`;
+      }
+    };
+  }
+
+  const firmaSelect = document.getElementById('firmaSelect');
+  if(firmaSelect){ firmaSelect.onchange = ()=>{ state.firma = firmaSelect.value; render(); }; }
+
+  document.querySelectorAll('.btnStart').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const card = btn.closest('.ticket');
+      const t = state.tickets.find(x=>x.id===card.dataset.id);
+      const hist = (t.history||[]).concat([addHistoryEntry('Firma preuzela nalog', t.company)]);
+      btn.disabled = true;
+      try{ await apiUpdate(t.id, { status:'U radu', history: hist }); await loadTickets(true); }
+      catch(err){ alert('Greška: '+err.message); btn.disabled = false; }
+    };
+  });
+
+  document.querySelectorAll('.btnResolve').forEach(btn=>{
+    btn.onclick = async ()=>{
+      const card = btn.closest('.ticket');
+      const t = state.tickets.find(x=>x.id===card.dataset.id);
+      const hist = (t.history||[]).concat([addHistoryEntry('Kvar otklonjen', t.company)]);
+      btn.disabled = true;
+      try{ await apiUpdate(t.id, { status:'Rešeno', history: hist }); await loadTickets(true); }
+      catch(err){ alert('Greška: '+err.message); btn.disabled = false; }
+    };
+  });
+}
+
+if(isConfigured()){ loadTickets(); startPolling(); } else { render(); }
+</script>
+</body>
+</html>
