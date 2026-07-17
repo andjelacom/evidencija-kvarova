@@ -225,7 +225,7 @@ function confirmationHTML(t){
   return `<div class="confirm">Prijava je poslata. Vaš broj prijave je <b>${t.id}</b> — sačuvajte ga radi praćenja.</div>`;
 }
 
-function confirmModalHTML(t){
+function confirmModalHTML(t, photoError){
   return `
   <div class="confirmOverlay" id="confirmOverlay">
     <div class="confirmModal">
@@ -233,6 +233,7 @@ function confirmModalHTML(t){
       <h3>Prijava je poslata</h3>
       <p>Ovo je vaš broj prijave. Sačuvajte ga ili ga fotografišite — služi za proveru statusa kvara.</p>
       <div class="idBox" id="confirmIdBox">${t.id}</div>
+      ${photoError ? `<div class="err" style="text-align:left;margin-bottom:16px;">${photoError}</div>` : ''}
       <div class="actions">
         <button class="btn btn-ghost" id="copyIdBtn" type="button">Kopiraj broj</button>
         <button class="btn btn-amber" id="closeConfirmBtn" type="button">U redu, sačuvao/la sam</button>
@@ -242,11 +243,11 @@ function confirmModalHTML(t){
   </div>`;
 }
 
-function showConfirmation(t){
+function showConfirmation(t, photoError){
   state.lastConfirmation = t;
   document.getElementById('confirmBox').innerHTML = confirmationHTML(t);
   const holder = document.createElement('div');
-  holder.innerHTML = confirmModalHTML(t);
+  holder.innerHTML = confirmModalHTML(t, photoError);
   document.body.appendChild(holder.firstElementChild);
   const overlay = document.getElementById('confirmOverlay');
   const closeModal = ()=>{ overlay.remove(); document.getElementById('confirmBox')?.scrollIntoView({behavior:'smooth', block:'center'}); };
@@ -535,13 +536,14 @@ function wireEvents(){
       btn.disabled = true; btn.textContent = 'Slanje…';
 
       let photo_url = null;
+      let photoUploadError = null;
       const photoFile = fd.get('photo');
       if(photoFile && photoFile.size > 0){
         try{
           btn.textContent = 'Otpremanje fotografije…';
           photo_url = await uploadPhoto(photoFile);
         }catch(err){
-          document.getElementById('confirmBox').innerHTML = `<div class="err">Fotografija nije mogla da se otpremi (${err.message}), ali možete nastaviti bez nje ili pokušati ponovo.</div>`;
+          photoUploadError = `Fotografija nije mogla da se otpremi (${err.message}), ali prijava je nastavljena bez nje.`;
         }
       }
 
@@ -557,7 +559,7 @@ function wireEvents(){
       };
       try{
         await apiInsert(t);
-        showConfirmation(t);
+        showConfirmation(t, photoUploadError);
         form.reset();
         loadTickets(true);
       }catch(err){
@@ -571,7 +573,7 @@ function wireEvents(){
         }catch(e2){ /* ignorišemo, tretiramo kao pravu grešku */ }
 
         if(wentThroughAnyway){
-          showConfirmation(t);
+          showConfirmation(t, photoUploadError);
           form.reset();
           loadTickets(true);
         } else {
